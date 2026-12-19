@@ -1,7 +1,7 @@
 package com.smartappmanager.ui.components
 
 import android.graphics.Bitmap
-import android.graphics.Canvas
+import android.graphics.Canvas as AndroidCanvas
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import androidx.compose.foundation.BorderStroke
@@ -275,7 +275,7 @@ private fun drawableToBitmap(drawable: Drawable): Bitmap {
     val width = drawable.intrinsicWidth.takeIf { it > 0 } ?: 96
     val height = drawable.intrinsicHeight.takeIf { it > 0 } ?: 96
     val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-    val canvas = Canvas(bitmap)
+    val canvas = AndroidCanvas(bitmap)
     drawable.setBounds(0, 0, canvas.width, canvas.height)
     drawable.draw(canvas)
     return bitmap
